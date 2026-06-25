@@ -248,6 +248,7 @@ function bindEvents() {
   document.getElementById('cancel-order-btn').addEventListener('click', closeOrderModal);
   document.getElementById('order-form').addEventListener('submit', handleOrderSubmit);
   document.getElementById('export-orders-btn').addEventListener('click', exportOrdersToCSV);
+  document.getElementById('export-report-btn').addEventListener('click', exportReportToCSV);
 
   // Modal actions (View Order)
   document.getElementById('close-order-view-btn').addEventListener('click', () => document.getElementById('order-view-modal').classList.remove('show'));
@@ -1901,3 +1902,84 @@ function exportOrdersToCSV() {
 }
 
 window.exportOrdersToCSV = exportOrdersToCSV;
+
+function exportReportToCSV() {
+  const totalSales = state.orders
+    .filter(o => o.payment !== 'Refund')
+    .reduce((sum, o) => sum + o.amount, 0);
+
+  const revenueJun = state.orders
+    .filter(o => o.payment === 'Paid' && o.date.startsWith('2026-06'))
+    .reduce((sum, o) => sum + o.amount, 0);
+
+  const pendingCount = state.orders
+    .filter(o => o.delivery !== 'Delivered' && o.payment !== 'Refund')
+    .length;
+
+  const deliveredCount = state.orders
+    .filter(o => o.delivery === 'Delivered')
+    .length;
+
+  const lowStockCount = state.inventory
+    .filter(i => i.stock <= 3)
+    .length;
+
+  const avgAttendance = Math.round(state.employees.reduce((sum, e) => sum + e.attendance, 0) / state.employees.length);
+
+  // Generate Report Text
+  let reportContent = `==================================================\n`;
+  reportContent += `HONEYBEE ERP SYSTEM - PERFORMANCE REPORT\n`;
+  reportContent += `Generated on: ${new Date().toISOString().split('T')[0]}\n`;
+  reportContent += `==================================================\n\n`;
+  
+  reportContent += `1. KEY PERFORMANCE INDICATORS (KPIs)\n`;
+  reportContent += `--------------------------------------------------\n`;
+  reportContent += `Total Sales Value:   ₹${totalSales.toLocaleString('en-IN')}\n`;
+  reportContent += `June Revenue:        ₹${revenueJun.toLocaleString('en-IN')}\n`;
+  reportContent += `Pending Orders:      ${pendingCount}\n`;
+  reportContent += `Delivered Orders:    ${deliveredCount}\n`;
+  reportContent += `Low Stock Warning:   ${lowStockCount} items\n`;
+  reportContent += `Avg. Attendance:     ${avgAttendance}%\n\n`;
+
+  reportContent += `2. PRODUCT POPULARITY (VOLUMES)\n`;
+  reportContent += `--------------------------------------------------\n`;
+  const products = [
+    { name: 'Wild Forest Honey', percentage: '35%' },
+    { name: 'Organic Acacia', percentage: '25%' },
+    { name: 'Manuka Honey', percentage: '20%' },
+    { name: 'Raw Wildflower', percentage: '12%' },
+    { name: 'Sidr Honey', percentage: '8%' }
+  ];
+  products.forEach(p => {
+    reportContent += `${p.name.padEnd(25)} : ${p.percentage}\n`;
+  });
+  reportContent += `\n`;
+
+  reportContent += `3. MONTHLY ORDERS VOLUME\n`;
+  reportContent += `--------------------------------------------------\n`;
+  const monthly = [
+    { month: 'January', volume: 70 },
+    { month: 'February', volume: 55 },
+    { month: 'March', volume: 85 },
+    { month: 'April', volume: 78 },
+    { month: 'May', volume: 95 },
+    { month: 'June', volume: 90 }
+  ];
+  monthly.forEach(m => {
+    reportContent += `${m.month.padEnd(15)} : ${m.volume} orders\n`;
+  });
+  reportContent += `\n==================================================\n`;
+
+  // Trigger download
+  const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.setAttribute("href", url);
+  link.setAttribute("download", `honeybee_performance_report_${new Date().toISOString().split('T')[0]}.txt`);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+window.exportReportToCSV = exportReportToCSV;
