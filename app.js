@@ -13,7 +13,7 @@ let state = {
     { id: 'ORD-2026-008', customer: 'Deepa Krishnan', phone: '+91 21098 76543', product: 'Raw Wildflower 500g', qty: 5, amount: 2250, payment: 'Paid', delivery: 'Packing', date: '2026-06-25' }
   ],
   employees: [
-    { name: 'Kavya Reddy', role: 'Admin', contact: '+919988776655', attendance: 98, since: '2022-01-15', status: 'active', avatar: 'KR' },
+    { name: 'Kavya Reddy', role: 'Admin', contact: '+91 96291 39204', attendance: 98, since: '2022-01-15', status: 'active', avatar: 'KR' },
     { name: 'Mohammed Farhan', role: 'Sales', contact: '+918877665544', attendance: 94, since: '2023-03-10', status: 'active', avatar: 'MF' },
     { name: 'Suresh Babu', role: 'Inventory', contact: '+917766554433', attendance: 96, since: '2023-07-05', status: 'active', avatar: 'SB' },
     { name: 'Lakshmi Nair', role: 'Delivery', contact: '+916655443322', attendance: 82, since: '2024-02-20', status: 'inactive', avatar: 'LN' },
@@ -131,6 +131,13 @@ function loadState() {
         m.phone = '+91 96291 39204';
       }
     });
+  }
+  // Migrate Kavya Reddy's phone number if it has the old value in saved state
+  if (state.employees && Array.isArray(state.employees)) {
+    const adminEmp = state.employees.find(e => e.name === 'Kavya Reddy');
+    if (adminEmp && (adminEmp.contact === '+919988776655' || adminEmp.contact === '+91 99887 76655')) {
+      adminEmp.contact = '+91 96291 39204';
+    }
   }
 }
 
