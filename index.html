@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoneyBee ERP - Honey Sales Management System</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <svg class="logo-icon" viewBox="0 0 24 24" width="32" height="32">
+            <!-- Honeybee logo svg -->
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1 15.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5V14h3v3.5zm1.09-5.14l-1.09.73V12.5h-2v.59l-1.09-.73c-.56-.37-.91-1-.91-1.68V9.5c0-1.1.9-2 2-2h2c1.1 0 2 .9 2 2v1.18c0 .68-.35 1.31-.91 1.68z" fill="#F4B400"/>
+            <path d="M9 10h6v1H9z" fill="#FFF"/>
+          </svg>
+          <div class="logo-text">
+            <h2>HoneyBee</h2>
+            <span>ERP System</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <ul>
+          <li>
+            <a href="#" class="menu-item active" data-tab="dashboard">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg>
+              <span class="menu-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="orders">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/></svg>
+              <span class="menu-label">Orders</span>
+              <span class="badge badge-gold" id="orders-badge-count">7</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="messages">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.78 13.56c-.24.69-1.23 1.26-1.9 1.35-.45.06-.99.09-2.91-.71-2.45-1.02-4.02-3.52-4.14-3.69-.12-.17-.99-1.32-.99-2.52 0-1.2.62-1.79.84-2.03.22-.24.48-.3.64-.3.16 0 .32.01.46.01.15.01.35-.06.55.42.2.49.69 1.68.75 1.8.06.12.1.26.02.42-.08.17-.12.27-.24.41-.12.14-.26.31-.37.42-.12.12-.25.26-.11.5.14.24.63 1.03 1.35 1.67.93.83 1.71 1.08 1.95 1.2.24.12.38.1.52-.06.14-.17.62-.72.79-.97.17-.25.35-.21.58-.12.24.09 1.5.71 1.76.84.26.13.43.2.49.3.06.1.06.58-.18 1.27z" fill="currentColor"/>
+              </svg>
+              <span class="menu-label">Messages</span>
+              <span class="badge badge-gold" id="messages-badge-count">2</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="customers">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></svg>
+              <span class="menu-label">Customers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="inventory">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 12H9v-2h6v2zm0-4H9V8h6v4z" fill="currentColor"/></svg>
+              <span class="menu-label">Inventory</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="billing">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" fill="currentColor"/></svg>
+              <span class="menu-label">Billing</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="payments">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2-.9-2-2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="currentColor"/></svg>
+              <span class="menu-label">Payments</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="delivery">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="currentColor"/></svg>
+              <span class="menu-label">Delivery</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="reports">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" fill="currentColor"/></svg>
+              <span class="menu-label">Reports</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="employees">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+              <span class="menu-label">Employees</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-tab="settings">
+              <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" fill="currentColor"/></svg>
+              <span class="menu-label">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="avatar-circle font-bold">KR</div>
+          <div class="user-info">
+            <span class="user-name">Kavya Reddy</span>
+            <span class="user-role">Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-panel">
+      <!-- Header -->
+      <header class="header">
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/>
+          </svg>
+          <input type="text" id="global-search" placeholder="Quick search...">
+        </div>
+        <div class="header-actions">
+          <div class="notification-trigger">
+            <button class="icon-button" id="notif-btn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" fill="currentColor"/>
+              </svg>
+              <span class="badge-dot"></span>
+            </button>
+            <div class="dropdown-menu notification-dropdown" id="notif-dropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="dropdown-content" id="notif-list">
+                <!-- Notifications loaded by JS -->
+              </div>
+            </div>
+          </div>
+          <button class="icon-button" id="theme-toggle-btn" aria-label="Toggle Theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20">
+              <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41z" fill="currentColor"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20">
+              <path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 0 0 11.5-11.5 10.04 10.04 0 0 1-9.6-8.3z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="content-body">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="tab-view active">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Dashboard</h1>
+              <span id="dashboard-date" class="text-secondary">Wednesday, 25 June 2026</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary btn-icon" id="dashboard-period-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" fill="currentColor"/></svg>
+                <span>Jun 2026</span>
+              </button>
+              <button class="btn btn-primary btn-icon open-new-order-modal">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+                <span>New Order</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-today">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-header-row">
+                  <span class="kpi-label">Today's Orders</span>
+                  <span class="badge badge-success">+12%</span>
+                </div>
+                <h3 class="kpi-value" id="kpi-today-count">24</h3>
+              </div>
+            </div>
+
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-sales">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-header-row">
+                  <span class="kpi-label">Total Sales</span>
+                  <span class="badge badge-success">+8.3%</span>
+                </div>
+                <h3 class="kpi-value" id="kpi-sales-sum">₹58,900</h3>
+              </div>
+            </div>
+
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-revenue">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2-.9-2-2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-header-row">
+                  <span class="kpi-label">Revenue (Jun)</span>
+                  <span class="badge badge-success">+7.1%</span>
+                </div>
+                <h3 class="kpi-value" id="kpi-revenue-sum">₹51,000</h3>
+              </div>
+            </div>
+
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-pending">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-header-row">
+                  <span class="kpi-label">Pending Orders</span>
+                  <span class="badge badge-danger">-2</span>
+                </div>
+                <h3 class="kpi-value" id="kpi-pending-count">7</h3>
+              </div>
+            </div>
+
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-delivered">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-header-row">
+                  <span class="kpi-label">Delivered</span>
+                  <span class="badge badge-success">+5</span>
+                </div>
+                <h3 class="kpi-value" id="kpi-delivered-count">17</h3>
+              </div>
+            </div>
+
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-stock">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-header-row">
+                  <span class="kpi-label">Low Stock Items</span>
+                  <span class="badge badge-danger badge-pulse">Urgent</span>
+                </div>
+                <h3 class="kpi-value" id="kpi-stock-count">3</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="chart-card glass lg-chart">
+              <div class="chart-header">
+                <h3>Revenue vs Expenses</h3>
+                <span class="text-secondary small">Last 6 months</span>
+              </div>
+              <div class="chart-body" id="revenue-expenses-chart-container">
+                <!-- SVG Line Chart generated dynamically by JS -->
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item"><span class="legend-dot dot-revenue"></span>Revenue</div>
+                <div class="legend-item"><span class="legend-dot dot-expenses"></span>Expenses</div>
+              </div>
+            </div>
+
+            <div class="chart-card glass sm-chart">
+              <div class="chart-header">
+                <h3>Top Products</h3>
+                <span class="text-secondary small">by volume</span>
+              </div>
+              <div class="chart-body donut-chart-body" id="top-products-chart-container">
+                <!-- SVG Donut Chart generated dynamically by JS -->
+              </div>
+              <div class="donut-legend" id="donut-legend-container">
+                <!-- Dynamic legend listing percentages -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Grid (Bar Chart & Recent Orders) -->
+          <div class="bottom-grid">
+            <div class="chart-card glass">
+              <div class="chart-header">
+                <h3>Monthly Orders</h3>
+              </div>
+              <div class="chart-body" id="monthly-orders-chart-container">
+                <!-- SVG Bar Chart generated dynamically by JS -->
+              </div>
+            </div>
+
+            <div class="card glass recent-orders-card">
+              <div class="chart-header header-row">
+                <h3>Recent Orders</h3>
+                <a href="#" class="view-all-link" id="view-all-orders-link">View all &rarr;</a>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Amount</th>
+                      <th>Payment</th>
+                      <th>Delivery</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recent-orders-table-body">
+                    <!-- Loaded dynamically by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORDERS VIEW -->
+        <section id="view-orders" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Orders</h1>
+              <span class="text-secondary" id="orders-total-label">8 total orders</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary btn-icon" id="export-orders-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" fill="currentColor"/></svg>
+                <span>Export</span>
+              </button>
+              <button class="btn btn-primary btn-icon open-new-order-modal">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+                <span>New Order</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-bar glass">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+              <input type="text" id="order-search-input" placeholder="Search orders, customers...">
+            </div>
+            <div class="chips-container" id="orders-filter-chips">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="Paid">Paid</button>
+              <button class="chip" data-filter="Pending">Pending</button>
+              <button class="chip" data-filter="Refund">Refund</button>
+              <button class="chip" data-filter="Delivered">Delivered</button>
+            </div>
+          </div>
+
+          <div class="card glass table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Delivery</th>
+                    <th>Date</th>
+                    <th class="actions-header">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                  <!-- Loaded dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="table-pagination">
+              <span id="orders-pagination-info">Showing 8 of 8 orders</span>
+              <div class="pagination-buttons">
+                <button class="btn btn-secondary btn-sm" id="prev-orders-page" disabled>Previous</button>
+                <button class="btn btn-primary btn-sm pagination-num">1</button>
+                <button class="btn btn-secondary btn-sm" id="next-orders-page" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MESSAGES VIEW (WHATSAPP INTEGRATION) -->
+        <section id="view-messages" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>WhatsApp Inbox</h1>
+              <span class="text-secondary">Direct customer communications & AI order routing</span>
+            </div>
+          </div>
+
+          <div class="chat-layout glass">
+            <!-- Left Panel: Chat List -->
+            <div class="chat-sidebar">
+              <div class="chat-sidebar-header">
+                <h3>Conversations</h3>
+                <span class="badge badge-success" id="chat-sidebar-count">2 unread</span>
+              </div>
+              <div class="chat-search">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg>
+                <input type="text" id="chat-search-input" placeholder="Search chats...">
+              </div>
+              <div class="chat-list" id="chat-list-container">
+                <!-- Loaded dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Center Panel: Active Chat Thread -->
+            <div class="chat-thread" id="chat-thread-panel">
+              <div class="chat-thread-header" id="chat-thread-header">
+                <!-- Loaded dynamically by JS -->
+              </div>
+              <div class="chat-messages" id="chat-messages-container">
+                <!-- Loaded dynamically by JS -->
+              </div>
+              <div class="chat-input-bar">
+                <button class="chat-action-btn" aria-label="Attachment">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-3.31 2.69-6 6-6s6 2.69 6 6v10c0 1.1-.9 2-2 2s-2-.9-2-2V6h-2v9c0 2.21 1.79 4 4 4s4-1.79 4-4V5c0-4.41-3.59-8-8-8S4 4.59 4 9v8.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-2z" fill="currentColor"/></svg>
+                </button>
+                <input type="text" id="chat-message-input" placeholder="Type a message...">
+                <button class="chat-send-btn" id="chat-send-btn" aria-label="Send Message">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Panel: AI Order Extraction -->
+            <div class="chat-ai-panel">
+              <div class="ai-panel-header">
+                <svg viewBox="0 0 24 24" width="22" height="22" class="ai-sparkle-icon" style="color: var(--honey-gold);"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C8.8 12.05 8 10.6 8 9c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.6-.8 3.05-2.15 4.1z" fill="currentColor"/></svg>
+                <h3>AI Order Extraction</h3>
+              </div>
+              <div class="ai-panel-body">
+                <p class="ai-panel-desc text-secondary">Click below to parse the current chat for order keywords (product, quantity, address, and payment method).</p>
+                <button class="btn btn-primary btn-full font-bold" id="ai-extract-btn">
+                  <span>AI Extract Order</span>
+                </button>
+                
+                <div class="ai-analysis-loader" id="ai-loader" style="display: none;">
+                  <div class="spinner-small"></div>
+                  <span>Analyzing conversation...</span>
+                </div>
+
+                <div class="ai-extraction-result" id="ai-result" style="display: none;">
+                  <!-- Loaded dynamically by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DELIVERY VIEW (KANBAN) -->
+        <section id="view-delivery" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Delivery</h1>
+              <span class="text-secondary">Fulfillment pipeline — drag cards to update status</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-primary btn-icon" id="assign-driver-trigger-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+                <span>Assign Driver</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kanban Board -->
+          <div class="kanban-board" id="kanban-board">
+            
+            <!-- Column 1: New Orders -->
+            <div class="kanban-column" data-status="New" id="col-new">
+              <div class="column-header">
+                <div class="header-title-row">
+                  <span class="column-indicator indicator-grey"></span>
+                  <h4>New Orders</h4>
+                </div>
+                <span class="column-count" id="count-new">1</span>
+              </div>
+              <div class="kanban-cards-container" id="cards-new" ondragover="allowDrop(event)" ondrop="dropCard(event, 'New')">
+                <!-- Cards dynamically loaded -->
+              </div>
+            </div>
+
+            <!-- Column 2: Packing -->
+            <div class="kanban-column" data-status="Packing" id="col-packing">
+              <div class="column-header">
+                <div class="header-title-row">
+                  <span class="column-indicator indicator-orange"></span>
+                  <h4>Packing</h4>
+                </div>
+                <span class="column-count" id="count-packing">2</span>
+              </div>
+              <div class="kanban-cards-container" id="cards-packing" ondragover="allowDrop(event)" ondrop="dropCard(event, 'Packing')">
+                <!-- Cards dynamically loaded -->
+              </div>
+            </div>
+
+            <!-- Column 3: Ready -->
+            <div class="kanban-column" data-status="Ready" id="col-ready">
+              <div class="column-header">
+                <div class="header-title-row">
+                  <span class="column-indicator indicator-purple"></span>
+                  <h4>Ready</h4>
+                </div>
+                <span class="column-count" id="count-ready">1</span>
+              </div>
+              <div class="kanban-cards-container" id="cards-ready" ondragover="allowDrop(event)" ondrop="dropCard(event, 'Ready')">
+                <!-- Cards dynamically loaded -->
+              </div>
+            </div>
+
+            <!-- Column 4: Out for Delivery -->
+            <div class="kanban-column" data-status="Out for Delivery" id="col-out">
+              <div class="column-header">
+                <div class="header-title-row">
+                  <span class="column-indicator indicator-blue"></span>
+                  <h4>Out for Delivery</h4>
+                </div>
+                <span class="column-count" id="count-out">1</span>
+              </div>
+              <div class="kanban-cards-container" id="cards-out" ondragover="allowDrop(event)" ondrop="dropCard(event, 'Out for Delivery')">
+                <!-- Cards dynamically loaded -->
+              </div>
+            </div>
+
+            <!-- Column 5: Delivered -->
+            <div class="kanban-column" data-status="Delivered" id="col-delivered">
+              <div class="column-header">
+                <div class="header-title-row">
+                  <span class="column-indicator indicator-green"></span>
+                  <h4>Delivered</h4>
+                </div>
+                <span class="column-count" id="count-delivered">3</span>
+              </div>
+              <div class="kanban-cards-container" id="cards-delivered" ondragover="allowDrop(event)" ondrop="dropCard(event, 'Delivered')">
+                <!-- Cards dynamically loaded -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- EMPLOYEES VIEW -->
+        <section id="view-employees" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Employees</h1>
+              <span class="text-secondary" id="employees-total-label">5 team members</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-primary btn-icon" id="add-employee-trigger-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+                <span>Add Employee</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Employees Quick Stats Row -->
+          <div class="kpi-grid employees-stat-grid">
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-today">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">Total Employees</span>
+                <h3 class="kpi-value" id="emp-stat-total">5</h3>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-delivered">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">Active</span>
+                <h3 class="kpi-value" id="emp-stat-active">4</h3>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-pending">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">On Leave / Inactive</span>
+                <h3 class="kpi-value" id="emp-stat-inactive">1</h3>
+              </div>
+            </div>
+            <div class="kpi-card glass">
+              <div class="kpi-icon-wrapper kpi-sales">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10z" fill="currentColor"/></svg>
+              </div>
+              <div class="kpi-info">
+                <span class="kpi-label">Avg Attendance</span>
+                <h3 class="kpi-value" id="emp-stat-attendance">92%</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Role</th>
+                    <th>Contact</th>
+                    <th>Attendance</th>
+                    <th>Since</th>
+                    <th>Status</th>
+                    <th class="actions-header">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employees-table-body">
+                  <!-- Loaded dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVENTORY VIEW -->
+        <section id="view-inventory" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Inventory</h1>
+              <span class="text-secondary">Products stock levels & pricing</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-primary btn-icon" id="add-inventory-trigger-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+                <span>Add Product</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="inventory-grid" id="inventory-items-grid">
+            <!-- Loaded dynamically by JS -->
+          </div>
+        </section>
+
+        <!-- CUSTOMERS VIEW -->
+        <section id="view-customers" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Customers</h1>
+              <span class="text-secondary">Customer directory & lifetime spent</span>
+            </div>
+          </div>
+          <div class="card glass table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Orders Count</th>
+                    <th>Total Spent</th>
+                    <th>Last Active</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body">
+                  <!-- Loaded dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BILLING VIEW -->
+        <section id="view-billing" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Billing & Invoices</h1>
+              <span class="text-secondary">Client invoices & billing cycle</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-primary btn-icon" id="new-invoice-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+                <span>Create Invoice</span>
+              </button>
+            </div>
+          </div>
+          <div class="card glass table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice ID</th>
+                    <th>Customer</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="billing-table-body">
+                  <!-- Loaded dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAYMENTS VIEW -->
+        <section id="view-payments" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Payments</h1>
+              <span class="text-secondary">Transaction logging & gateways</span>
+            </div>
+          </div>
+          <div class="card glass table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Transaction Ref</th>
+                    <th>Order ID</th>
+                    <th>Gateway</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="payments-table-body">
+                  <!-- Loaded dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS VIEW -->
+        <section id="view-reports" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Reports & Performance</h1>
+              <span class="text-secondary">Advanced sales dynamics & monthly summaries</span>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary btn-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" fill="currentColor"/></svg>
+                <span>Export Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="reports-grid">
+            <div class="chart-card glass large-report-card">
+              <div class="chart-header">
+                <h3>Sales Breakdown (Detailed Line Graph)</h3>
+              </div>
+              <div class="chart-body" id="detailed-sales-chart-container">
+                <!-- SVG detailed Line Graph -->
+              </div>
+            </div>
+            <div class="chart-card glass">
+              <div class="chart-header">
+                <h3>Product Popularity</h3>
+              </div>
+              <div class="chart-body" id="reports-pie-chart-container">
+                <!-- SVG Pie Chart -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="tab-view">
+          <div class="view-header">
+            <div class="view-title">
+              <h1>Settings</h1>
+              <span class="text-secondary">ERP settings & toggle profiles</span>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card glass settings-card">
+              <h3>Business Profile</h3>
+              <form id="settings-profile-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                  <label for="company-name">Company Name</label>
+                  <input type="text" id="company-name" value="HoneyBee ERP System">
+                </div>
+                <div class="form-group">
+                  <label for="company-email">Support Email</label>
+                  <input type="email" id="company-email" value="support@honeybee.in">
+                </div>
+                <div class="form-group">
+                  <label for="company-phone">Phone Number</label>
+                  <input type="text" id="company-phone" value="+91 99887 76655">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="alert('Profile Updated Successfuly!')">Save Changes</button>
+              </form>
+            </div>
+
+            <div class="card glass settings-card">
+              <h3>System Configuration</h3>
+              <div class="toggle-setting-row">
+                <div class="setting-text">
+                  <span class="setting-title font-semibold">Enable SMS Alerts</span>
+                  <span class="setting-desc text-secondary">Send SMS alerts on delivery state change</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider-round"></span>
+                </label>
+              </div>
+              <div class="toggle-setting-row">
+                <div class="setting-text">
+                  <span class="setting-title font-semibold">Enable Low Stock Email Warning</span>
+                  <span class="setting-desc text-secondary">Notify inventory when products fall below 5 items</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider-round"></span>
+                </label>
+              </div>
+              <div class="toggle-setting-row">
+                <div class="setting-text">
+                  <span class="setting-title font-semibold">Backup Ledger Nightly</span>
+                  <span class="setting-desc text-secondary">Daily backup of the order table</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox">
+                  <span class="slider-round"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Modal: Add / Edit Order -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3 id="order-modal-title">New Order</h3>
+        <button class="modal-close" id="close-order-modal-btn">&times;</button>
+      </div>
+      <form id="order-form">
+        <input type="hidden" id="order-form-index">
+        <div class="form-group">
+          <label for="order-customer">Customer Name</label>
+          <input type="text" id="order-customer" required placeholder="e.g. Priya Sharma">
+        </div>
+        <div class="form-group">
+          <label for="order-phone">Phone Number</label>
+          <input type="text" id="order-phone" required placeholder="e.g. +91 98765 43210">
+        </div>
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="order-product">Product</label>
+            <select id="order-product" required>
+              <option value="Wild Forest Honey 500g">Wild Forest Honey 500g</option>
+              <option value="Wild Forest Honey 1kg">Wild Forest Honey 1kg</option>
+              <option value="Organic Acacia 1kg">Organic Acacia 1kg</option>
+              <option value="Manuka Honey 250g">Manuka Honey 250g</option>
+              <option value="Raw Wildflower 500g">Raw Wildflower 500g</option>
+              <option value="Sidr Honey 250g">Sidr Honey 250g</option>
+              <option value="Neem Honey 1kg">Neem Honey 1kg</option>
+              <option value="Tulsi Honey 500g">Tulsi Honey 500g</option>
+            </select>
+          </div>
+          <div class="form-group size-small">
+            <label for="order-qty">Qty</label>
+            <input type="number" id="order-qty" min="1" max="100" value="1" required>
+          </div>
+        </div>
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="order-payment">Payment Status</label>
+            <select id="order-payment" required>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Refund">Refund</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="order-delivery">Delivery Status</label>
+            <select id="order-delivery" required>
+              <option value="New">New</option>
+              <option value="Packing">Packing</option>
+              <option value="Ready">Ready</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="order-date">Date</label>
+          <input type="date" id="order-date" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-order-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-order-btn">Save Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: View Order Details -->
+  <div class="modal-overlay" id="order-view-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Order Details</h3>
+        <button class="modal-close" id="close-order-view-btn">&times;</button>
+      </div>
+      <div class="order-details-body" id="order-details-content">
+        <!-- Loaded dynamically -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="close-order-view-footer-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Employee -->
+  <div class="modal-overlay" id="employee-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Add Employee</h3>
+        <button class="modal-close" id="close-employee-modal-btn">&times;</button>
+      </div>
+      <form id="employee-form">
+        <div class="form-group">
+          <label for="emp-name">Employee Name</label>
+          <input type="text" id="emp-name" required placeholder="e.g. Kavya Reddy">
+        </div>
+        <div class="form-group">
+          <label for="emp-email">Email Address</label>
+          <input type="email" id="emp-email" required placeholder="e.g. kavya@honeybee.in">
+        </div>
+        <div class="form-group">
+          <label for="emp-phone">Phone Number</label>
+          <input type="text" id="emp-phone" required placeholder="e.g. +91 99887 76655">
+        </div>
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="emp-role">Role</label>
+            <select id="emp-role" required>
+              <option value="Admin">Admin</option>
+              <option value="Sales">Sales</option>
+              <option value="Inventory">Inventory</option>
+              <option value="Delivery">Delivery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="emp-status">Status</label>
+            <select id="emp-status" required>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="emp-attendance">Attendance (%)</label>
+          <input type="number" id="emp-attendance" min="0" max="100" value="100" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-employee-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Driver -->
+  <div class="modal-overlay" id="driver-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h3>Assign Driver</h3>
+        <button class="modal-close" id="close-driver-modal-btn">&times;</button>
+      </div>
+      <form id="driver-form">
+        <div class="form-group">
+          <label for="driver-order-select">Select Order</label>
+          <select id="driver-order-select" required>
+            <!-- Loaded dynamically with pending/ready orders -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="driver-employee-select">Assign to Driver (Delivery Team)</label>
+          <select id="driver-employee-select" required>
+            <!-- Loaded dynamically with delivery employees -->
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-driver-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign & Ship</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
