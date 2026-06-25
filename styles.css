@@ -1829,3 +1829,22 @@ body.dark-mode .chat-send-btn {
   font-weight: 800;
   color: var(--text-main);
 }
+
+/* Print styles for A4 Invoice */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #invoice-print-area, #invoice-print-area * {
+    visibility: visible !important;
+  }
+  #invoice-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

@@ -2,6 +2,11 @@
 let state = {
   theme: 'light-mode',
   activeTab: 'dashboard',
+  profile: {
+    companyName: 'HoneyBee ERP System',
+    companyEmail: 'support@honeybee.in',
+    companyPhone: '+91 96291 39204'
+  },
   orders: [
     { id: 'ORD-2026-001', customer: 'Priya Sharma', phone: '+91 98765 43210', product: 'Wild Forest Honey 500g', qty: 3, amount: 1350, payment: 'Paid', delivery: 'Delivered', date: '2026-06-20' },
     { id: 'ORD-2026-002', customer: 'Rajesh Kumar', phone: '+91 87654 32109', product: 'Manuka Honey 250g', qty: 2, amount: 2400, payment: 'Pending', delivery: 'Packing', date: '2026-06-21' },
@@ -123,6 +128,9 @@ function loadState() {
   }
   if (!state.notifications || !Array.isArray(state.notifications)) {
     state.notifications = JSON.parse(JSON.stringify(initialState.notifications));
+  }
+  if (!state.profile) {
+    state.profile = JSON.parse(JSON.stringify(initialState.profile));
   }
   // Migrate Venkat Raman's phone number if it has the old value in saved state
   if (state.messages && Array.isArray(state.messages)) {
@@ -257,9 +265,24 @@ function bindEvents() {
   document.getElementById('export-orders-btn').addEventListener('click', exportOrdersToCSV);
   document.getElementById('export-report-btn').addEventListener('click', exportReportToCSV);
 
-  // Modal actions (View Order)
   document.getElementById('close-order-view-btn').addEventListener('click', () => document.getElementById('order-view-modal').classList.remove('show'));
   document.getElementById('close-order-view-footer-btn').addEventListener('click', () => document.getElementById('order-view-modal').classList.remove('show'));
+
+  // Modal actions (A4 Invoice Preview)
+  const closeInvBtn = document.getElementById('close-invoice-modal-btn');
+  if (closeInvBtn) {
+    closeInvBtn.addEventListener('click', () => document.getElementById('invoice-modal').classList.remove('show'));
+  }
+  const closeInvFooterBtn = document.getElementById('close-invoice-modal-footer-btn');
+  if (closeInvFooterBtn) {
+    closeInvFooterBtn.addEventListener('click', () => document.getElementById('invoice-modal').classList.remove('show'));
+  }
+
+  // Settings Profile Save
+  const profileForm = document.getElementById('settings-profile-form');
+  if (profileForm) {
+    profileForm.addEventListener('submit', saveProfile);
+  }
 
   // Modal actions (Employees)
   document.getElementById('add-employee-trigger-btn').addEventListener('click', () => {
@@ -367,6 +390,8 @@ function updateAllViews() {
     renderPayments();
   } else if (state.activeTab === 'reports') {
     renderReports();
+  } else if (state.activeTab === 'settings') {
+    renderSettings();
   }
 }
 
@@ -999,7 +1024,12 @@ function renderInventory() {
         </div>
         <div class="inv-footer">
           <span class="inv-price font-bold">₹${item.price}</span>
-          <button class="btn btn-secondary btn-sm" onclick="restockItem('${item.product}')">Restock</button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="restockItem('${item.product}')">Restock</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteInventoryItem('${item.product}')" style="padding: 6px 8px; display:flex; align-items:center; justify-content:center;" aria-label="Delete Item">
+              <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -1084,7 +1114,7 @@ function renderBilling() {
         <td>2026-07-05</td>
         <td class="font-bold">₹${o.amount.toLocaleString('en-IN')}</td>
         <td><span class="badge ${statusBadge}">${o.payment}</span></td>
-        <td><button class="btn btn-secondary btn-sm" onclick="alert('Downloading PDF Invoice...')">Download</button></td>
+        <td><button class="btn btn-primary btn-sm" onclick="previewInvoice(${index})">Preview & Print</button></td>
       </tr>
     `;
   });
@@ -1990,3 +2020,144 @@ function exportReportToCSV() {
 }
 
 window.exportReportToCSV = exportReportToCSV;
+
+function renderSettings() {
+  if (document.getElementById('company-name')) {
+    document.getElementById('company-name').value = state.profile.companyName || '';
+    document.getElementById('company-email').value = state.profile.companyEmail || '';
+    document.getElementById('company-phone').value = state.profile.companyPhone || '';
+  }
+}
+
+function saveProfile(e) {
+  if (e) e.preventDefault();
+  state.profile.companyName = document.getElementById('company-name').value;
+  state.profile.companyEmail = document.getElementById('company-email').value;
+  state.profile.companyPhone = document.getElementById('company-phone').value;
+  
+  // Also sync the main employees list contact info for Kavya Reddy (admin profile)
+  if (state.employees && Array.isArray(state.employees)) {
+    const adminEmp = state.employees.find(emp => emp.name === 'Kavya Reddy');
+    if (adminEmp) {
+      adminEmp.contact = state.profile.companyPhone;
+    }
+  }
+
+  saveState();
+  updateAllViews();
+  alert('Profile updated successfully!');
+}
+
+function previewInvoice(index) {
+  const order = state.orders[index];
+  if (!order) return;
+
+  const invoiceId = `INV-2026-${String(index + 101).padStart(3, '0')}`;
+  
+  // Price math
+  const itemPrice = Math.round(order.amount / order.qty);
+  const subtotal = order.amount;
+  const gst = Math.round(subtotal * 0.18);
+  const grandTotal = subtotal + gst;
+
+  const printArea = document.getElementById('invoice-print-area');
+  printArea.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #E2E8F0; padding-bottom:20px; margin-bottom:20px;">
+      <div>
+        <h2 style="margin:0 0 5px 0; color:#F4B400; font-size:1.6rem; font-weight:800;">HoneyBee ERP</h2>
+        <span style="font-size:0.85rem; color:#64748B;">Natural Organic Honey Suppliers</span>
+      </div>
+      <div style="text-align:right;">
+        <h3 style="margin:0 0 5px 0; font-size:1.2rem; font-weight:700; color:#1E293B;">INVOICE</h3>
+        <span style="font-size:0.9rem; font-weight:600; color:#64748B;">${invoiceId}</span>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; margin-bottom:30px; font-size:0.9rem;">
+      <div>
+        <strong style="color:#1E293B; display:block; margin-bottom:5px;">From:</strong>
+        <span style="display:block; font-weight:600; color:#475569;">${state.profile.companyName}</span>
+        <span style="display:block; color:#64748B;">Admin: Kavya Reddy</span>
+        <span style="display:block; color:#64748B;">Phone: ${state.profile.companyPhone}</span>
+        <span style="display:block; color:#64748B;">Email: ${state.profile.companyEmail}</span>
+      </div>
+      <div style="text-align:right;">
+        <strong style="color:#1E293B; display:block; margin-bottom:5px;">Bill To:</strong>
+        <span style="display:block; font-weight:600; color:#475569;">${order.customer}</span>
+        <span style="display:block; color:#64748B;">Phone: ${order.phone}</span>
+        <span style="display:block; color:#64748B;">Date: ${order.date}</span>
+        <span style="display:block; color:#64748B;">Due Date: 2026-07-05</span>
+      </div>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse; margin-bottom:30px; font-size:0.9rem;">
+      <thead>
+        <tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0;">
+          <th style="padding:12px; text-align:left; font-weight:700; color:#475569;">Product Description</th>
+          <th style="padding:12px; text-align:center; font-weight:700; color:#475569;">Price</th>
+          <th style="padding:12px; text-align:center; font-weight:700; color:#475569;">Qty</th>
+          <th style="padding:12px; text-align:right; font-weight:700; color:#475569;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #F1F5F9;">
+          <td style="padding:12px; color:#1E293B; font-weight:600;">${order.product}</td>
+          <td style="padding:12px; text-align:center; color:#475569;">₹${itemPrice.toLocaleString('en-IN')}</td>
+          <td style="padding:12px; text-align:center; color:#475569;">${order.qty}</td>
+          <td style="padding:12px; text-align:right; color:#1E293B; font-weight:600;">₹${subtotal.toLocaleString('en-IN')}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div style="font-size:0.85rem; color:#64748B;">
+        <strong style="color:#475569; display:block; margin-bottom:5px;">Payment Details:</strong>
+        <span>Status: <span style="font-weight:700; color:${order.payment === 'Paid' ? '#16A34A' : '#D97706'};">${order.payment}</span></span><br>
+        <span>Method: UPI / Net Banking</span>
+      </div>
+      <div style="width:250px; font-size:0.9rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px; color:#475569;">
+          <span>Subtotal</span>
+          <span>₹${subtotal.toLocaleString('en-IN')}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px; color:#475569;">
+          <span>GST (18%)</span>
+          <span>₹${gst.toLocaleString('en-IN')}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; border-top:2px solid #E2E8F0; padding-top:8px; font-weight:800; color:#1E293B; font-size:1.05rem;">
+          <span>Grand Total</span>
+          <span>₹${grandTotal.toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #E2E8F0; margin-top:40px; padding-top:15px; text-align:center; font-size:0.8rem; color:#94A3B8;">
+      Thank you for purchasing natural, organic honey from HoneyBee! For any questions, please contact ${state.profile.companyEmail}.
+    </div>
+  `;
+
+  // Attach dynamic button actions
+  document.getElementById('invoice-print-btn').onclick = () => window.print();
+
+  const cleanPhone = order.phone.replace(/\D/g, '');
+  const waMessage = `Hi ${order.customer}, here is your HoneyBee invoice *${invoiceId}* of *₹${grandTotal.toLocaleString('en-IN')}* for ${order.qty}x ${order.product}. Thank you!`;
+  document.getElementById('invoice-whatsapp-btn').onclick = () => {
+    window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMessage)}`, '_blank');
+  };
+
+  document.getElementById('invoice-modal').classList.add('show');
+}
+
+function deleteInventoryItem(productName) {
+  if (confirm(`Are you sure you want to delete "${productName}" from inventory?`)) {
+    state.inventory = state.inventory.filter(item => item.product !== productName);
+    saveState();
+    updateAllViews();
+  }
+}
+
+// Bind to window for global inline event handlers
+window.renderSettings = renderSettings;
+window.saveProfile = saveProfile;
+window.previewInvoice = previewInvoice;
+window.deleteInventoryItem = deleteInventoryItem;
